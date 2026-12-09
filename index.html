@@ -27,11 +27,11 @@
 
       <div class="match-info" id="matchinfo">
         <center>
-          <input class="match partida" type="number" placeholder="PARTIDA">
-          <input class="match equipo" type="number" placeholder="EQUIPO">
-          <input class="match evento" type="text" placeholder="EVENTO">
-          <input class="match semana" type="number" placeholder="SEMANA">
-          <input class="match dia" type="number" placeholder="DIA">
+          <input id="match-partida" class="match partida" type="number" placeholder="PARTIDA">
+          <input id="match-equipo" class="match equipo" type="number" placeholder="EQUIPO">
+          <input id="match-evento" class="match evento" type="text" placeholder="EVENTO">
+          <input id="match-semana" class="match semana" type="number" placeholder="SEMANA">
+          <input id="match-dia" class="match dia" type="number" placeholder="DIA">
           </center>
       </div>
 
@@ -75,15 +75,13 @@
 
       <div class="final-info" id="finalinfo" style="display: none;">
         <center>
-          <input class="final encendido" type="text" placeholder="ENCENDIDO">
-          <input class="final movimiento" type="text" placeholder="MOVIMIENTO">
-          <input class="final piezas" type="text" placeholder="PIEZAS">
-          <input class="final estacionamiento" type="text" placeholder="ESTACIONAMIENTO">
+          <button id="mandar-datos" class="mandar_datos" onclick="mandarDatos()">Mandar Datos</button>
+
         </center>
       </div>
     </div>
   </div>
 
-  <script src="app.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>

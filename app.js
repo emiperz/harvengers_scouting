@@ -1,3 +1,6 @@
+import { db } from "./firebase-config.js";
+import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
 const botonesSubdivision = document.querySelectorAll(".subdivisiones");
 const contenedorBotones = document.querySelector(".contenedorbotones");
 
@@ -60,3 +63,31 @@ function showFinalInfo() {
   document.getElementById("btnauto").classList.remove("activo");
   document.getElementById("btnteleop").classList.remove("activo");
 }
+
+
+
+async function mandarDatos() {
+  const partida = Number(document.getElementById("match-partida").value);
+  const equipo = Number(document.getElementById("match-equipo").value);
+  const evento = document.getElementById("match-evento").value;
+  const semana = Number(document.getElementById("match-semana").value);
+  const dia = Number(document.getElementById("match-dia").value);
+  try {
+    await addDoc(collection(db, "scouting"), {
+      partida,
+      equipo,
+      evento,
+      semana,
+      dia,
+      creadoEn: serverTimestamp()
+    });
+    alert("Datos enviados");
+  } catch (error) {
+    console.error("Error al guardar:", error);
+  }
+}
+window.showMatchInfo = showMatchInfo;
+window.showAutoInfo = showAutoInfo;
+window.showTeleopInfo = showTeleopInfo;
+window.showFinalInfo = showFinalInfo;
+window.mandarDatos = mandarDatos; 
