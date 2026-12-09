@@ -17,34 +17,42 @@
   <div class="cuerpo">
     <div class="divscouting">
       <div class="contenedorbotones">
+        <top>
         <button  class="subdivisiones activo" id="btnmatch" onclick="showMatchInfo()">MATCH</button>
         <button  class="subdivisiones" id="btnauto" onclick="showAutoInfo()">AUTO</button>
         <button  class="subdivisiones" id="btnteleop" onclick="showTeleopInfo()">TELEOP</button>
         <button class="subdivisiones" id="btnfinal" onclick="showFinalInfo()">FINAL</button>
+        </top>
       </div>
 
       <div class="match-info" id="matchinfo">
-        <center>
-          <input class="match partida" type="text" placeholder="PARTIDA">
-          <input class="match equipo" type="text" placeholder="EQUIPO">
+          <input class="match partida" type="number" placeholder="PARTIDA">
+          <input class="match equipo" type="number" placeholder="EQUIPO">
           <input class="match evento" type="text" placeholder="EVENTO">
-          <input class="match semana" type="text" placeholder="SEMANA">
-          <input class="match dia" type="text" placeholder="DIA">
-        </center>
+          <input class="match semana" type="number" placeholder="SEMANA">
+          <input class="match dia" type="number" placeholder="DIA">
       </div>
 
       <div class="auto-info" id="autoinfo" style="display: none;">
         <center>
-          <input class="auto encendido" type="text" placeholder="ENCENDIDO">
-          <input class="auto movimiento" type="text" placeholder="MOVIMIENTO">
+          <div class="divisions">
+            <p class="title">DISCOS ARRIBA </p>
+          <input class="auto discos" type="number" placeholder="DISCOS">
+          </div>
+          <div class="divisions">
+            <p class="title">DISCOS ABAJO </p>
+          <input class="auto movimiento" type="text" placeholder="DISCOS">
+          </div>
+          <div class="divisions">
+            <p class="title">DISCOS ABAJO </p>
           <input class="auto piezas" type="text" placeholder="PIEZAS">
-          <input class="auto estacionamiento" type="text" placeholder="ESTACIONAMIENTO">
+          </div>
         </center>
       </div>
 
       <div class="teleop-info" id="teleopinfo" style="display: none;">
         <center>
-          <input class="teleop encendido" type="text" placeholder="ENCENDIDO">
+          <input class="teleop ciclos" type="text" placeholder="CICLOS">
           <input class="teleop movimiento" type="text" placeholder="MOVIMIENTO">
           <input class="teleop piezas" type="text" placeholder="PIEZAS">
           <input class="teleop estacionamiento" type="text" placeholder="ESTACIONAMIENTO">
