@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Harvengers_Scouting</title>
+  <link rel="stylesheet" href="estilos-app.css">
+</head>
+<body>
+
+  <div class="divtitulo">
+    <div class="contenedorotrasapps">
+      <button  class="otrasapps">OTRAS APPS</button>
+    </div>
+    <p class="titulo">HARVENGERS SCOUTING</p>
+  </div>
+
+  <div class="cuerpo">
+    <div class="divscouting">
+      <div class="contenedorbotones">
+        <button  class="subdivisiones activo" id="btnmatch" onclick="showMatchInfo()">MATCH</button>
+        <button  class="subdivisiones" id="btnauto" onclick="showAutoInfo()">AUTO</button>
+        <button  class="subdivisiones" id="btnteleop" onclick="showTeleopInfo()">TELEOP</button>
+        <button class="subdivisiones" id="btnfinal" onclick="showFinalInfo()">FINAL</button>
+      </div>
+
+      <div class="match-info" id="matchinfo">
+        <center>
+          <input class="match partida" type="text" placeholder="PARTIDA">
+          <input class="match equipo" type="text" placeholder="EQUIPO">
+          <input class="match evento" type="text" placeholder="EVENTO">
+          <input class="match semana" type="text" placeholder="SEMANA">
+          <input class="match dia" type="text" placeholder="DIA">
+        </center>
+      </div>
+
+      <div class="auto-info" id="autoinfo" style="display: none;">
+        <center>
+          <input class="auto encendido" type="text" placeholder="ENCENDIDO">
+          <input class="auto movimiento" type="text" placeholder="MOVIMIENTO">
+          <input class="auto piezas" type="text" placeholder="PIEZAS">
+          <input class="auto estacionamiento" type="text" placeholder="ESTACIONAMIENTO">
+        </center>
+      </div>
+
+      <div class="teleop-info" id="teleopinfo" style="display: none;">
+        <center>
+          <input class="teleop encendido" type="text" placeholder="ENCENDIDO">
+          <input class="teleop movimiento" type="text" placeholder="MOVIMIENTO">
+          <input class="teleop piezas" type="text" placeholder="PIEZAS">
+          <input class="teleop estacionamiento" type="text" placeholder="ESTACIONAMIENTO">
+        </center>
+      </div>
+
+      <div class="final-info" id="finalinfo" style="display: none;">
+        <center>
+          <input class="final encendido" type="text" placeholder="ENCENDIDO">
+          <input class="final movimiento" type="text" placeholder="MOVIMIENTO">
+          <input class="final piezas" type="text" placeholder="PIEZAS">
+          <input class="final estacionamiento" type="text" placeholder="ESTACIONAMIENTO">
+        </center>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

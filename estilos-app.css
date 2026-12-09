@@ -1,0 +1,56 @@
+.contenedorbotones{
+display: inline-block;
+place-items: center;
+}
+.divscouting{
+display: inline-block;
+text-align: center;
+height: 60px;
+}
+.cuerpo{
+  display:block;
+  text-align: center;
+  padding-top: 20px;
+}
+.divtitulo{
+  display:block;
+  height: 100px;
+  background-color: rgb(1, 87, 1);
+  border-radius: 20px;
+}
+.contenedorotrasapps{
+  display: block;
+  text-align: right;
+}
+.titulo{
+  margin:0;
+  padding-bottom: 10px;
+  padding-top: 30px;
+  text-align: center;
+  font-size: 28px;
+  color: white;
+  font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+.subdivisiones{
+  width:100px;
+  height: 40px;
+  border-radius: 7px;
+  border:2px, solid rgb(1, 87, 1);
+  margin-left: 15px;
+  margin-right: 15px;
+  transition: scale 0.3s;
+}
+
+.subdivisiones.activo {
+  background-color: rgb(1, 87, 1);
+  scale: 0.90;
+  color: white;
+}
+.match {
+        display: block;
+        border-radius: 4px;
+        width: 89px;
+        height: 15px;
+        border: 1px solid rgb(204, 204, 204);
+     
+      }
