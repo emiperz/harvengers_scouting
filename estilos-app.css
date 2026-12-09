@@ -107,9 +107,10 @@ height: 60px;
         padding: 0px;
         margin-bottom: 15px;
 }
-.teleop.ciclos{
-  border:solid rgb(250, 204, 21), 2px;
+.suma-resta{
+  background-color: rgb(179, 229, 164);
 }
+
 .final{
       display:block;
           border-radius: 4px;

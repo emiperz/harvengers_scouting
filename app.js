@@ -72,6 +72,15 @@ async function mandarDatos() {
   const evento = document.getElementById("match-evento").value;
   const semana = Number(document.getElementById("match-semana").value);
   const dia = Number(document.getElementById("match-dia").value);
+  const discosArriba = Number(document.getElementById("auto-discos-arriba").value);
+  const discosAbajo = Number(document.getElementById("auto-discos-abajo").value);
+  const cubos = Number(document.getElementById("auto-cubos").value);
+  const ciclos = Number(document.getElementById("teleop-ciclos").value);
+  const teleopDiscosArriba = Number(document.getElementById("teleop-discos-arriba").value);
+  const teleopDiscosAbajo = Number(document.getElementById("teleop-discos-abajo").value);
+  const teleopCubos = Number(document.getElementById("teleop-cubos").value);
+  const teleopTorre = Number(document.getElementById("teleop-torre").value);
+
   try {
     await addDoc(collection(db, "scouting"), {
       partida,
@@ -79,6 +88,14 @@ async function mandarDatos() {
       evento,
       semana,
       dia,
+      discosArriba,
+      discosAbajo,
+      cubos,
+      ciclos,
+      teleopDiscosArriba,
+      teleopDiscosAbajo,
+      teleopCubos,
+      teleopTorre,
       creadoEn: serverTimestamp()
     });
     alert("Datos enviados");
