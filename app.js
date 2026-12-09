@@ -60,4 +60,3 @@ function showFinalInfo() {
   document.getElementById("btnauto").classList.remove("activo");
   document.getElementById("btnteleop").classList.remove("activo");
 }
-
