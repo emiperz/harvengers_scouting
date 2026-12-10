@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Harvengers Scouting</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto+Condensed:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: rgb(1, 87, 1);
+            --accent: rgb(179, 229, 164);
+            --yellow: #facc15;
+            --white: #ffffff;
+            --gray: #f4f4f9;
+            --text: #1a1a1a;
+            --success: #16a34a;
+            --danger: #e11d48;
+            --purple: #7c3aed;
+        }
+
+        body { font-family: 'Montserrat', sans-serif; background: var(--gray); margin: 0; padding: 20px; color: var(--text); }
+        
+        /* HEADER */
+        .header { 
+            background: var(--primary); color: white; padding: 25px; text-align: center; border-radius: 12px; 
+            border-bottom: 5px solid var(--accent); margin-bottom: 25px; position: relative; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .btn-volver {
+            position: absolute; top: 20px; right: 20px; background-color: var(--accent); color: var(--primary);
+            padding: 8px 15px; text-decoration: none; border-radius: 8px; font-weight: 900; font-size: 0.8rem; transition: 0.2s;
+        }
+        .btn-volver:hover { opacity: 0.9; }
+
+        /* BUSCADOR */
+        .search-bar { max-width: 600px; margin: 0 auto 30px auto; display: flex; gap: 10px; background: white; padding: 8px; border-radius: 50px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        #searchTeam { flex: 1; padding: 10px 20px; border: none; font-size: 1.1rem; font-weight: bold; outline: none; border-radius: 30px; }
+        .btn-search { padding: 10px 25px; border-radius: 30px; border: none; background: var(--primary); color: white; cursor: pointer; font-weight: bold; }
+
+        /* PANEL DE ESTADÍSTICAS (KPIs) */
+        .stats-panel {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; max-width: 1100px; margin: 0 auto 30px auto;
+            display: none; 
+        }
+        .kpi-card { background: white; padding: 15px; border-radius: 10px; text-align: center; border-bottom: 4px solid #ddd; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .kpi-title { font-size: 0.65rem; font-weight: 800; color: #666; text-transform: uppercase; }
+        .kpi-value { font-size: 1.5rem; font-weight: 900; color: var(--primary); margin-top: 5px; }
+
+        /* GRID DE TARJETAS */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; max-width: 1200px; margin: auto; }
+        
+        .card { 
+            background: var(--white); border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+            cursor: pointer; transition: 0.2s; border-top: 4px solid var(--primary); overflow: hidden;
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+        
+        .card-header { background: #f8f9fa; padding: 12px 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+        .match-badge { background: #e6f4ea; color: var(--primary); padding: 4px 10px; border-radius: 6px; font-weight: 800; font-size: 0.9rem; }
+        .week-day-tag { font-size: 0.65rem; font-weight: bold; color: #666; background: #eee; padding: 2px 6px; border-radius: 4px; }
+        
+        .card-body { padding: 15px; }
+        .mini-stat { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 0.85rem; }
+        .total-pill { background: var(--primary); color: white; text-align: center; padding: 8px; border-radius: 8px; margin-top: 10px; font-weight: 900; font-size: 1.05rem; }
+
+        /* MODAL */
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); overflow-y: auto; }
+        .modal-content { background: white; margin: 5% auto; border-radius: 15px; width: 90%; max-width: 650px; position: relative; animation: slideIn 0.3s; }
+        @keyframes slideIn { from { transform: translateY(-30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        
+        .close-modal { position: absolute; top: 15px; right: 20px; font-size: 30px; color: white; cursor: pointer; z-index: 10; }
+        .modal-header { background: var(--primary); color: white; padding: 20px; border-radius: 15px 15px 0 0; text-align: center; }
+        .modal-body { padding: 25px; }
+        
+        .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; }
+        .detail-box { background: #f8f9fa; padding: 15px; border-radius: 10px; border-left: 4px solid var(--primary); }
+        .detail-box h3 { margin: 0 0 8px 0; font-size: 0.8rem; color: var(--primary); text-transform: uppercase; }
+        
+        .notes { background: #fffde7; padding: 15px; border-radius: 10px; margin-top: 15px; font-style: italic; border-left: 4px solid var(--yellow); }
+
+        #statusMsg { text-align: center; font-weight: bold; margin-top: 50px; color: #666; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <a href="index.html" class="btn-volver">⬅ Volver</a>
+    <h1>HARVENGERS SCOUTING</h1>
+    <p>Resumen de rendimiento y detalles por partida</p>
+</div>
+
+<div class="search-bar">
+    <input type="number" id="searchTeam" placeholder="N° de Equipo..." onkeydown="if(event.key==='Enter') buscarEquipo()">
+    <button class="btn-search" onclick="buscarEquipo()">BUSCAR</button>
+</div>
+
+<div id="statsPanel" class="stats-panel">
+    <div class="kpi-card" style="border-color: var(--primary);">
+        <div class="kpi-title">Partidas</div>
+        <div id="kpiMatches" class="kpi-value">0</div>
+    </div>
+    <div class="kpi-card" style="border-color: var(--success);">
+        <div class="kpi-title">Prom. Piezas</div>
+        <div id="kpiAvgPiezas" class="kpi-value">0</div>
+    </div>
+    <div class="kpi-card" style="border-color: var(--purple);">
+        <div class="kpi-title">Desv. Media</div>
+        <div id="kpiMAD" class="kpi-value" style="color: var(--purple);">0</div>
+    </div>
+    <div class="kpi-card" style="border-color: var(--yellow);">
+        <div class="kpi-title">Prom. Ciclos</div>
+        <div id="kpiAvgCyc" class="kpi-value">0</div>
+    </div>
+    <div class="kpi-card" style="border-color: var(--danger);">
+        <div class="kpi-title">Max Piezas</div>
+        <div id="kpiMax" class="kpi-value">0</div>
+    </div>
+</div>
+
+<div id="statusMsg">Escribe el número de un equipo para analizar.</div>
+<div class="grid" id="dataGrid"></div>
+
+<div id="detailsModal" class="modal">
+    <span class="close-modal" onclick="cerrarModal()">&times;</span>
+    <div class="modal-content" id="modalContent"></div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getFirestore, collectionGroup, getDocs, query, where } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyCVkBNkkZ7m1ZxAeisU6IDuzQFLTryM_1E",
+        authDomain: "harvengers-reto.firebaseapp.com",
+        projectId: "harvengers-reto",
+        storageBucket: "harvengers-reto.firebasestorage.app",
+        messagingSenderId: "52845626710",
+        appId: "1:52845626710:web:f9c4f57543bd849c15c2f7",
+        measurementId: "G-6MHM8TV2Y1"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Helper para sumar el total de elementos anotados en la partida
+    function totalPiezas(m) {
+        const discosArriba = m.final?.discosArribaFinal ?? ((m.auto?.discosArriba || 0) + (m.teleop?.discosArriba || 0));
+        const discosAbajo = m.final?.discosAbajoFinal ?? ((m.auto?.discosAbajo || 0) + (m.teleop?.discosAbajo || 0));
+        const cubos = m.final?.cubosFinal ?? ((m.auto?.cubos || 0) + (m.teleop?.cubos || 0));
+        return discosArriba + discosAbajo + cubos;
+    }
+
+    window.buscarEquipo = async () => {
+        const teamNum = Number(document.getElementById('searchTeam').value.trim());
+        const grid = document.getElementById('dataGrid');
+        const status = document.getElementById('statusMsg');
+        const statsPanel = document.getElementById('statsPanel');
+
+        if (!teamNum) return;
+        
+        grid.innerHTML = "";
+        statsPanel.style.display = "none";
+        status.innerHTML = "Buscando datos del equipo...";
+        status.style.display = "block";
+
+        try {
+            // collectionGroup busca en todas las subcolecciones llamadas "partidas" sin importar la semana o el día
+            const q = query(
+                collectionGroup(db, "partidas"),
+                where("matchInfo.equipo", "==", teamNum)
+            );
+            const snap = await getDocs(q);
+            
+            if (snap.empty) {
+                status.innerHTML = `No se encontraron partidas para el Equipo ${teamNum}.`;
+                return;
+            }
+
+            let matches = [];
+            snap.forEach(doc => matches.push(doc.data()));
+            
+            // Ordenamiento por Semana -> Día -> Match
+            matches.sort((a, b) => {
+                const weekA = a.matchInfo?.semana || 0;
+                const weekB = b.matchInfo?.semana || 0;
+                if (weekA !== weekB) return weekA - weekB;
+
+                const dayA = a.matchInfo?.dia || 0;
+                const dayB = b.matchInfo?.dia || 0;
+                if (dayA !== dayB) return dayA - dayB;
+
+                return (a.matchInfo?.partida || 0) - (b.matchInfo?.partida || 0);
+            });
+
+            status.style.display = 'none';
+            statsPanel.style.display = 'grid';
+
+            actualizarKPIs(matches);
+
+            matches.forEach(m => {
+                const discosArriba = m.final?.discosArribaFinal || 0;
+                const discosAbajo = m.final?.discosAbajoFinal || 0;
+                const cubos = m.final?.cubosFinal || 0;
+                const ciclos = m.teleop?.ciclos || 0;
+                const ptsTrono = m.final?.tronoFinal || 0;
+                
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.onclick = () => abrirDetalles(m);
+                card.innerHTML = `
+                    <div class="card-header">
+                        <span class="match-badge">Match #${m.matchInfo?.partida || '??'}</span>
+                        <span class="week-day-tag">S${m.matchInfo?.semana || '?'}-D${m.matchInfo?.dia || '?'}</span>
+                    </div>
+                    <div class="card-body">
+                        <div style="font-size:0.7rem; color:var(--primary); font-weight:800; margin-bottom:8px;">
+                            ${(m.matchInfo?.evento || 'EVENTO').toUpperCase()}
+                        </div>
+                        <div class="mini-stat"><span>Ciclos Teleop:</span> <b>${ciclos}</b></div>
+                        <div class="mini-stat"><span>Discos (Arr / Abj):</span> <b>${discosArriba} / ${discosAbajo}</b></div>
+                        <div class="mini-stat"><span>Cubos Totales:</span> <b>${cubos}</b></div>
+                        <div class="total-pill">${totalPiezas(m)} PIEZAS | ${ptsTrono} PTS TRONO</div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        } catch (e) { 
+            console.error(e);
+            status.innerText = "Error al conectar con Firebase. Revisa la consola para más detalles."; 
+        }
+    };
+
+    function actualizarKPIs(data) {
+        let piezasTotal = 0, cycTotal = 0, max = 0;
+        let listaPiezas = [];
+
+        data.forEach(m => {
+            const p = totalPiezas(m);
+            piezasTotal += p;
+            cycTotal += (m.teleop?.ciclos || 0);
+            listaPiezas.push(p);
+            if (p > max) max = p;
+        });
+
+        const promedio = piezasTotal / data.length;
+
+        let sumaDiferencias = 0;
+        listaPiezas.forEach(piezas => {
+            sumaDiferencias += Math.abs(piezas - promedio);
+        });
+        const desviacionMedia = sumaDiferencias / data.length;
+
+        document.getElementById('kpiMatches').innerText = data.length;
+        document.getElementById('kpiAvgPiezas').innerText = promedio.toFixed(1);
+        document.getElementById('kpiAvgCyc').innerText = (cycTotal / data.length).toFixed(1);
+        document.getElementById('kpiMax').innerText = max;
+        document.getElementById('kpiMAD').innerText = desviacionMedia.toFixed(1);
+    }
+
+    window.abrirDetalles = (d) => {
+        const modal = document.getElementById('detailsModal');
+        const content = document.getElementById('modalContent');
+        
+        content.innerHTML = `
+            <div class="modal-header">
+                <h2>DETALLES MATCH #${d.matchInfo?.partida || '??'}</h2>
+                <p>Semana ${d.matchInfo?.semana || '?'} | Día ${d.matchInfo?.dia || '?'} | ${d.matchInfo?.evento || 'Evento'}</p>
+            </div>
+            <div class="modal-body">
+                <div class="detail-grid">
+                    <div class="detail-box">
+                        <h3>Autónomo</h3>
+                        <p>Discos Arriba: <b>${d.auto?.discosArriba || 0}</b></p>
+                        <p>Discos Abajo: <b>${d.auto?.discosAbajo || 0}</b></p>
+                        <p>Cubos: <b>${d.auto?.cubos || 0}</b></p>
+                    </div>
+                    <div class="detail-box">
+                        <h3>Teleoperado</h3>
+                        <p>Ciclos: <b>${d.teleop?.ciclos || 0}</b></p>
+                        <p>Discos Arriba: <b>${d.teleop?.discosArriba || 0}</b></p>
+                        <p>Discos Abajo: <b>${d.teleop?.discosAbajo || 0}</b></p>
+                        <p>Cubos: <b>${d.teleop?.cubos || 0}</b></p>
+                        <p>Nivel de Trono: <b>${d.teleop?.trono || 0}</b></p>
+                    </div>
+                </div>
+
+                <div class="detail-box" style="margin-top:15px; border-left-color: var(--success);">
+                    <h3>Totales Finales</h3>
+                    <p>Total Discos Arriba: <b>${d.final?.discosArribaFinal || 0}</b></p>
+                    <p>Total Discos Abajo: <b>${d.final?.discosAbajoFinal || 0}</b></p>
+                    <p>Total Cubos: <b>${d.final?.cubosFinal || 0}</b></p>
+                    <hr>
+                    <p style="font-size:1.1rem">Puntos de Trono: <b>${d.final?.tronoFinal || 0} pts</b></p>
+                </div>
+
+                ${d.final?.comentarios ? `<div class="notes"><strong>Notas del Scout:</strong><br>"${d.final.comentarios}"</div>` : ''}
+            </div>
+        `;
+        modal.style.display = "block";
+    };
+
+    window.cerrarModal = () => document.getElementById('detailsModal').style.display = "none";
+    window.onclick = (e) => { if (e.target.className === 'modal') cerrarModal(); };
+</script>
+</body>
+</html>
