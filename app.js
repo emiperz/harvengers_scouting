@@ -1,5 +1,5 @@
 import { db } from "./firebase-config.js";
-import { doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const botonesSubdivision = document.querySelectorAll(".subdivisiones");
 const contenedorBotones = document.querySelector(".contenedorbotones");
@@ -115,74 +115,39 @@ async function mandarDatos() {
   const evento = document.getElementById("match-evento").value;
   const semana = Number(document.getElementById("match-semana").value);
   const dia = Number(document.getElementById("match-dia").value);
-
-  // Validación para asegurar que la ruta en Firebase esté completa
-  if (!equipo || !semana || !dia || !partida) {
-    alert("Por favor completa Equipo, Semana, Día y Partida antes de enviar.");
-    return;
-  }
-
   const discosArriba = Number(document.getElementById("auto-discos-arriba").value);
   const discosAbajo = Number(document.getElementById("auto-discos-abajo").value);
   const cubos = Number(document.getElementById("auto-cubos").value);
-
   const ciclos = Number(document.getElementById("teleop-ciclos").value);
   const teleopDiscosArriba = Number(document.getElementById("teleop-discos-arriba").value);
   const teleopDiscosAbajo = Number(document.getElementById("teleop-discos-abajo").value);
   const teleopCubos = Number(document.getElementById("teleop-cubos").value);
-  const teleopTrono = Number(document.getElementById("teleop-trono").value);
-
+  const teleopTorre = Number(document.getElementById("teleop-torre").value);
   const comentarios = document.getElementById("final-comments").value;
 
   try {
-    // Ruta: scouting (col) -> equipo (doc) -> semana_X (col) -> dia_X (doc) -> partidas (col) -> match_X (doc)
-    const rutaMatch = doc(
-      db,
-      "scouting",
-      String(equipo),
-      `semana_${semana}`,
-      `dia_${dia}`,
-      "partidas",
-      `match_${partida}`
-    );
-
-    await setDoc(rutaMatch, {
-      matchInfo: {
-        partida,
-        equipo,
-        evento,
-        semana,
-        dia
-      },
-      auto: {
-        discosArriba,
-        discosAbajo,
-        cubos
-      },
-      teleop: {
-        ciclos,
-        discosArriba: teleopDiscosArriba,
-        discosAbajo: teleopDiscosAbajo,
-        cubos: teleopCubos,
-        trono: teleopTrono
-      },
-      final: {
-        ciclosFinal: ciclos,
-        discosArribaFinal: discosArriba + teleopDiscosArriba,
-        discosAbajoFinal: discosAbajo + teleopDiscosAbajo,
-        cubosFinal: cubos + teleopCubos,
-        tronoFinal: teleopTrono * 50,
-        comentarios
-      },
+    await addDoc(collection(db, "scouting"), {
+      partida,
+      equipo,
+      evento,
+      semana,
+      dia,
+      discosArriba,
+      discosAbajo,
+      cubos,
+      ciclos,
+      teleopDiscosArriba,
+      teleopDiscosAbajo,
+      teleopCubos,
+      teleopTorre,
+      comentarios,
       creadoEn: serverTimestamp()
     });
-
-    alert(`Equipo ${equipo} | Semana ${semana}, Día ${dia} | Match ${partida} guardado.`);
+    alert("Datos enviados");
   } catch (error) {
     console.error("Error al guardar:", error);
   }
 }
-
 window.showMatchInfo = showMatchInfo;
 window.showAutoInfo = showAutoInfo;
 window.showTeleopInfo = showTeleopInfo;
