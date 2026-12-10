@@ -11,12 +11,13 @@ height: 60px;
   display:block;
   text-align: center;
   padding-top: 20px;
+  background-color: rgb(18,22,19);
 
 }
 .divtitulo{
   display:block;
   height: 100px;
-  background-color: rgb(1, 87, 1);
+  background-color: rgb(41, 115, 85);
   border-radius: 20px;
 }
 .contenedorotrasapps{
@@ -29,30 +30,36 @@ height: 60px;
   padding-top: 30px;
   text-align: center;
   font-size: 28px;
-  color: white;
+  color: rgb(200, 192, 192);
   font-family:'comic sans ms', sans-serif;
 }
 .subdivisiones{
   width:100px;
   height: 40px;
   border-radius: 7px;
-  border:2px, solid rgb(1, 87, 1);
+  border:2px, solid rgb(41, 115, 85);
+  background-color: rgb (219,216,204);
+  color: rgb(41, 115, 85);
+  font-family:'Times New Roman', Times, serif;
   margin-left: 15px;
   margin-right: 15px;
   transition: scale 0.3s;
 }
 
 .subdivisiones.activo {
-  background-color: rgb(1, 87, 1);
+  background-color: rgb(41, 115, 85);
   scale: 0.90;
-  color: white;
+  border-color:darkgray;
+  border-style: solid;
+  color:rgb(219,216,204);
 }
 
 .divisions{
   display:block;
     border: 2px;
     border-style: solid;
-    border-color: aqua;
+    border-color: rgb(8,191,124);
+    color: rgb(219,216,204);
     border-radius: 10px;
     margin-top: 20px;
 }
@@ -65,21 +72,20 @@ height: 60px;
   margin-top:30px;
   width:541px;
   display: block;
-
+  font-family:'Times New Roman', Times, serif;
   text-align: right;
-
-
 }
 .match {
         display: inline-block;
         border-radius: 4px;
         width: 270px;
         height: 30px;
-        border: 2px solid rgb(204, 204, 204);
+        border: 2px solid rgb(8, 191, 124);
         border-radius: 7px;
-        color: grey;
         font: bold;
+        color:rgb(88,88, 85);
         padding: 0px;
+        font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         margin-bottom: 15px;
       }
 
@@ -88,9 +94,9 @@ height: 60px;
           border-radius: 4px;
         width: 100px;
         height: 30px;
-        border: 2px solid rgb(204, 204, 204);
+        border: 2px solid rgb(8, 191, 124);
         border-radius: 7px;
-        color: grey;
+        color: rgb(88,88,85);
         font: bold;
         padding: 0px;
         margin-bottom: 15px;
@@ -100,9 +106,9 @@ height: 60px;
           border-radius: 4px;
         width: 100px;
         height: 30px;
-        border: 2px solid rgb(204, 204, 204);
+        border: 2px solid rgb(8, 191, 124);
         border-radius: 7px;
-        color: grey;
+        color: rgb(88,88,85);
         font: bold;
         padding: 0px;
         margin-bottom: 15px;
@@ -116,15 +122,15 @@ height: 60px;
           border-radius: 4px;
         width: 270px;
         height: 30px;
-        border: 2px solid rgb(204, 204, 204);
+        border: 2px solid rgb(8, 191, 124);
         border-radius: 7px;
-        color: grey;
+        color: rgb(88,88,85);
         font: bold;
         padding: 0px;
         margin-bottom: 15px;
 }
 .mandar_datos{
- color:blue;
+ color: rgb(8, 191, 124);
 
 }
 .mandar_datos:hover{
@@ -132,4 +138,8 @@ height: 60px;
 }
 .test-final{
   display: inline-block;
+}
+
+.bodystyle{
+  background-color: rgb(18,22,19);
 }
