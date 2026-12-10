@@ -128,5 +128,8 @@ height: 60px;
 
 }
 .mandar_datos:hover{
-  cursor:pointer;
+  cursor:pointer; 
+}
+.test-final{
+  display: inline-block;
 }

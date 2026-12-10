@@ -64,7 +64,50 @@ function showFinalInfo() {
   document.getElementById("btnteleop").classList.remove("activo");
 }
 
+document.addEventListener("click", (event) => {
+  if (!event.target.classList.contains("suma-resta")) return;
 
+  const boton = event.target;
+  
+  const contenedor = boton.closest(".divisions");
+  const input = contenedor.querySelector("input");
+
+  let valorActual = Number(input.value) || 0;
+
+  
+  if (boton.textContent.trim() === "+") {
+    valorActual += 1;
+  } else if (boton.textContent.trim() === "-") {
+    
+    valorActual = Math.max(0, valorActual - 1);
+  }
+
+ 
+  input.value = valorActual;
+});
+
+const Total_ciclos = document.getElementById("ciclos-final");
+const Total_discos_arriba = document.getElementById("discos-arriba-final");
+const Total_discos_abajo = document.getElementById("discos-abajo-final");
+const Total_cubos = document.getElementById("cubos-final");
+const Total_trono = document.getElementById("trono-final");
+
+
+setInterval(() => {
+  const Tciclos = Number(document.getElementById("teleop-ciclos").value);
+  Total_ciclos.textContent = Tciclos;
+  const Tdiscos_arriba_auto = Number(document.getElementById("auto-discos-arriba").value);
+  const Tdiscos_arriba_teleop = Number(document.getElementById("teleop-discos-arriba").value);
+  Total_discos_arriba.textContent = Tdiscos_arriba_auto + Tdiscos_arriba_teleop;
+   const Tdiscos_abajo_auto = Number(document.getElementById("auto-discos-abajo").value);
+  const Tdiscos_abajo_teleop = Number(document.getElementById("teleop-discos-abajo").value);
+  Total_discos_abajo.textContent = Tdiscos_abajo_auto + Tdiscos_abajo_teleop;
+  const cubos_auto = Number(document.getElementById("auto-cubos").value);
+  const cubos_teleop = Number(document.getElementById("teleop-cubos").value);
+  Total_cubos.textContent = cubos_teleop  + cubos_auto;
+  const trono_teleop = Number(document.getElementById("teleop-trono").value);
+  Total_trono.textContent = trono_teleop * 50;
+}, 100);
 
 async function mandarDatos() {
   const partida = Number(document.getElementById("match-partida").value);
@@ -80,6 +123,7 @@ async function mandarDatos() {
   const teleopDiscosAbajo = Number(document.getElementById("teleop-discos-abajo").value);
   const teleopCubos = Number(document.getElementById("teleop-cubos").value);
   const teleopTorre = Number(document.getElementById("teleop-torre").value);
+  const comentarios = document.getElementById("final-comments").value;
 
   try {
     await addDoc(collection(db, "scouting"), {
@@ -96,6 +140,7 @@ async function mandarDatos() {
       teleopDiscosAbajo,
       teleopCubos,
       teleopTorre,
+      comentarios,
       creadoEn: serverTimestamp()
     });
     alert("Datos enviados");
