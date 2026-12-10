@@ -31,7 +31,7 @@ height: 60px;
   text-align: center;
   font-size: 28px;
   color: rgb(200, 192, 192);
-  font-family:'comic sans ms', sans-serif;
+  font-family: 'Times New Roman', Times, serif;
 }
 .subdivisiones{
   width:100px;
@@ -114,7 +114,20 @@ height: 60px;
         margin-bottom: 15px;
 }
 .suma-resta{
-  background-color: rgb(179, 229, 164);
+  text-align:center;
+  background-color: rgb(41, 115, 85);
+  border:none;
+  border-radius: 5px;
+  width: 20px;
+  height: 20px;
+  padding: 0px;
+}
+.suma-resta:hover{
+  cursor:pointer;
+  background-color: rgb(35, 99, 73);
+}
+.suma-resta:active{
+  background-color: rgb(30, 83, 62);
 }
 
 .final{
